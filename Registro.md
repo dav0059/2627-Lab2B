@@ -177,20 +177,83 @@ Funzionamento interno di strtok(). Variabili statiche (esempio `statiche.c`)
 
 ---
 
+**Lezione 18** (20/11/26)
 
-**Lezione 17** (17/11/26)
+Non tenuta per indisponibilità dell'aula. 
+
+
+---
+
+
+**Lezione 19a** (23/11/26)
 
 Funzionamento interno di strtok(). Variabili statiche (esempio `statiche.c`)
-Makefile: target di default, meccanismo di risoluzione dei prerequisiti, regole implicite
+Makefile: target, prerequisiti, comandi. 
+Target di default, meccanismo di risoluzione dei prerequisiti, regole implicite
+
+
+---
+
+
+## Assembler ARM (03assembler)
+
+
+**Lezione 19b** (23/11/26)
+
+Test di primalità in assembler ARM (`primo.s`). makefile per programmi in assembler. Accesso a sistemi remoti via ssh con X11 forwarding.
+
+---
+
+
+**Lezione 20** (24/11/26)
+
+File oggetto (`.o`) e compilazione separata (programma `parole`) 
+Realizzazione della compilazione separata nel makefile. 
+Utilizzo delle variabili `$<`, `$^`, e `$@` nel makefile.
+Confronto di stringhe in assembler ARM (`strcmp.s`).
+
+
+---
+
+**Lezione 21** (27/11/26)
+
+
+Operazioni bitwise in C: `&`, `|`, `^`, `~`, `<<`, `>>`. 
+Uso di variabili intere come array di bit. Esempi in `bitops.c`.
+Uso di un debugger: esecuzione passo/passo, breakpoint, visualizzazione variabili locali o registri, espressioni, breakpoint condizionali.
+Uso di gdbgui per debugging su sistemi remoti attraverso un browser, visualizzazione di strutture con puntatori all'interno del debugger. 
+Implementazione `strtok` in assembler ARM (`tok.s`)
+
+
+----
+
+**Lezione 22** (1/12/26)
+
+Implementazione quicksort in C e in assembler (`quicksort.c`, `quicksort.s` e `quicksort2.s`)
+e misura dei tempi di esecuzione con `times(3)` .
+Concetto di compilazione condizionale con `#ifdef` e suo controllo attraverso il makefile.
+Definizione e uso di matrici bidimensionali definite in modo statico (ad esempio `int a[3][5]`) e in modo dinamico come array di righe  (sorgente `matrice.c` in `02struct`).
+
+
+
+
+----
+
+**Lezione 23** (4/12/26)
+
+
+Inizializzazione di array e struct (`inizializzazioni.c`).
+Scrittura e lettura di file binari con `fread` e `fwrite` (`scrivi_primi_bin`, `leggi_bin`)
+System call vs Library functions `read/write` vs `fread/fwrite` (`write_speed.c`).
 
 
 
 ---
 
 
-**Lezione xx** (11/12/26)
+**Lezione 24** (11/12/26)
 
-Seconda prova in itinere
+Seconda prova in itinere su tutti gli argomenti del primo semestre. 
 
 
 
@@ -206,33 +269,10 @@ Seconda prova in itinere
 ----
 
 
-**Lezione 14** (7/11/25)
-
-Lettura da file con getline(). Parsing di stringhe mediante strtok() (esempi `leggicitta.c` e `legginomi.c`).
-Funzionamento interno di strtok(). Varabili statiche (esempio `statiche.c`)
-Makefile: target di default, meccanismo di risoluzione dei prerequisiti, regole implicite
-
-
----
-
-
 ## Assembler ARM (03assembler)
 
 
-**Lezione 15** (11/11/25)
 
-Test di primalità in assembler ARM (`primo.s`). 
-Uso di un debugger: esecuzione passo/passo, breakpoint, visualizzazione variabili locali o registri, espressioni, breakpoint condizionali.
-Accesso a sistemi remoti via ssh con X11 forwarding. Uso di gdbgui per debugging su sistemi remoti attraverso un browser, visualizzazione di strutture con puntatori all'interno del debugger. 
-
----
-
-**Lezione 16** (14/11/25)
-
-File oggetto (`.o`) e compilazione separata (programma `parole`) 
-Realizzazione della compilazione separata nel makefile. Utilizzo delle variabili 
-`$<`, `$^`, e `$@` nel makefile.
-Implementazione `strtok` in assembler ARM (`tok.s`)
 
 
 ---
