@@ -160,6 +160,23 @@ capitale *abr_ricerca(capitale *root, char *nome)
     return abr_ricerca(root->right,nome);
 }
 
+int abr_ricerca_range(capitale *root, char *smin, char *smax)
+{
+  if(root == NULL) return 0; 
+  int cmp1 = strcmp(root -> nome, smin); 
+  if(cmp1 < 0) return 1 + abr_ricerca_range(root -> right, smin, smax); 
+  int cmp2 = strcmp(root -> nome, smax); 
+  if(cmp2 > 0) return 1 + abr_ricerca_range(root -> left, smin, smax); 
+  //stampiamo secondo l'ordine lessicografico delle città
+  //assumendo che l'ABR sia stato costruito secondo il medesimo criterio
+  //di confronto
+  int nl = abr_ricerca_range(root -> left, smin, smax); 
+  capitale_stampa(root, stdout); 
+  int nr = abr_ricerca_range(root -> right, smin, smax);
+  return 1 + nl + nr; 
+}
+
+
 // dato un abr di radice root restituisce
 // la sua altezza = numero di livelli =
 // profondità massima di una foglia
@@ -178,6 +195,13 @@ bool latrange(capitale *c)
   return (c->lat>=40.0) && (c->lat <= 43.0);
 }
 
+bool pisaSE(capitale *c)
+{
+  assert(c != NULL); 
+  return (c -> lat <= 43.70853) && (c -> lon >= 10.4036); 
+}
+
+
 // stampa i nodi dell'albero con radice r 
 // per cui la funzione funz restituisce true
 void abr_stampa_cond(capitale *r, FILE *f, 
@@ -189,7 +213,6 @@ void abr_stampa_cond(capitale *r, FILE *f,
     capitale_stampa(r,f);
   abr_stampa_cond(r->right,f,funz);
 }
-
 
 int main(int argc, char *argv[])
 {
@@ -224,8 +247,15 @@ int main(int argc, char *argv[])
     }
   }
   // stampa condizionale
-  puts("--- elenco città con latitudine in [40,43] ---");
-  abr_stampa_cond(root,stdout,&latrange);
+  puts("--- elenco città a sudest di Pisa ---");
+  abr_stampa_cond(root,stdout,&pisaSE);
+
+  //stampa citta in lessicograficamente comprese in argv[2] e argv[3]
+  if(argc > 3) {
+    printf("elenco nomi città minori di '%s' e maggiori di '%s'\n", argv[2], argv[3]);
+    int tot = abr_ricerca_range(root, argv[2], argv[3]);
+    printf("totale città visitate durante la ricerca: %d\n", tot);  
+  }
   
   abr_capitale_distruggi(root);
 

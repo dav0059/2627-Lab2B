@@ -27,6 +27,6 @@ La Paz; 2069; Bolivia
 Vitória; 1731; Brasile
 Asunción; 1609; Paraguay
 Cordoba; 1597; Argentina 
-Pisa; 90; Italia; Europa
-Livorno; 152
-Firenze
+Pisa; 90; Italia
+
+
